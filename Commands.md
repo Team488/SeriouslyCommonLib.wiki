@@ -9,6 +9,7 @@ flowchart TD
     e --> if
     if --> |true|en["end()"]
     en-->d[[done]]
+```
 
 ## Command Groups
 
