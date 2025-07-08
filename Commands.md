@@ -4,11 +4,12 @@ When a command is kicked off (for example, by a controller button, or being run 
 ```mermaid
 flowchart TD
     s([start])--> i["Run command.initialize()"]
-    i --> if{"Check boolean command.isFinished()"}
-    if -->|false| e["Run command.execute()"]
-    e --> if
-    if --> |true|en["Run command.end()"]
-    en-->d([done])
+    i --> isfinished{"Check boolean command.isFinished()"}
+    isfinished -->|false| execute["Run command.execute()"]
+    execute --> isdying["Is another command needing to use a subsystem required by this command?"] -->|no| isfinished
+    isfinished --> |true| endNoInterrupt["Run command.end(isInterrupted=false)"]
+    isdying --> |yes 😢| endWithInterrupt["Run command.end(isInterrupted=true)"]
+    endNoInterrupt & endWithInterrupt --> done([Command done])
 ```
 
 ## Command Groups
