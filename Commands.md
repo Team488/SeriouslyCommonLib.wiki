@@ -7,7 +7,7 @@ flowchart TD
     i --> if{"boolean isFinished()"}
     if -->|false| e["execute()"]
     e --> if
-    if --> |true|en["end()"]
+    if --> |true|en["end(boolean isInterrupted)"]
     en-->d[[done]]
 ```
 
