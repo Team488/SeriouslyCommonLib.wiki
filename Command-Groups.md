@@ -165,6 +165,4 @@ Command auto = intakeCommand
     .andThen(driveForwardCommand);
 ```
 
-- Chained commands can be passed directly to `schedule()` or added to a command group.
-
 ---
