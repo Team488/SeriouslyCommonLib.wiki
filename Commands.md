@@ -1,3 +1,5 @@
+# Commands
+
 ## Command State Machine
 When a command is kicked off (for example, by a controller button, or being run in a command group, etc.) it runs through its code in the following state machine:
 
@@ -10,7 +12,3 @@ flowchart TD
     if --> |true|en["end(boolean isInterrupted)"]
     en-->d[[done]]
 ```
-
-## Command Groups
-
-TODO
