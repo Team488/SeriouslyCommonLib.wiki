@@ -1,5 +1,5 @@
 ## Command State Machine
-When a command is kicked off (by a button or being run in a command group etc..) it runs through it's code in the following state machine:
+When a command is kicked off (for example, by a controller button, or being run in a command group, etc.) it runs through its code in the following state machine:
 
 ```mermaid
 flowchart TD
