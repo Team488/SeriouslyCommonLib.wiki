@@ -4,8 +4,8 @@ When a command is kicked off (for example, by a controller button, or being run 
 ```mermaid
 flowchart TD
     s[[start]]--> i["initialize()"]
-    i --> if{"boolean isFinished()"}
-    if -->|false| e["execute()"]
+    i --> e 
+    if{"boolean isFinished()"} -->|false| e["execute()"]
     e --> if
     if --> |true|en["end(boolean isInterrupted)"]
     en-->d[[done]]
